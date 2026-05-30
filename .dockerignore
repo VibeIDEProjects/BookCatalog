@@ -1,0 +1,54 @@
+# Git
+.git
+.gitignore
+
+# Dependencies (устанавливаются внутри образа)
+/vendor
+
+# Runtime / assets (генерируются)
+/runtime
+/frontend/runtime
+/backend/runtime
+/frontend/web/assets
+/backend/web/assets
+
+# Uploads (монтируются как volume)
+/uploads
+
+# Environment (не копировать секреты в образ)
+.env
+.env.*
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tests
+/tests
+/frontend/tests
+/backend/tests
+/common/tests
+/codeception.yml
+
+# Vagrant
+.vagrant
+Vagrantfile
+
+# Docker (не нужны внутри образа)
+docker-compose.yml
+docker-compose.override.yml
+Dockerfile
+.dockerignore
+
+# VibeIDE
+.vibe
+
+# Документация
+README.md
+LICENSE.md

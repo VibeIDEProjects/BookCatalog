@@ -1,0 +1,45 @@
+services:
+
+  books:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-20080}:80"
+    environment:
+      DB_DSN: ${DB_DSN:-mysql:host=mysql;dbname=yii2advanced}
+      DB_USERNAME: ${DB_USERNAME:-yii2advanced}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      COOKIE_VALIDATION_KEY: ${COOKIE_VALIDATION_KEY:-}
+      BACKEND_COOKIE_VALIDATION_KEY: ${BACKEND_COOKIE_VALIDATION_KEY:-}
+    volumes:
+      - ~/.composer-docker/cache:/root/.composer/cache:delegated
+      - runtime_data:/var/www/html/runtime
+      - uploads_data:/var/www/html/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-verysecret}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-yii2advanced}
+      MYSQL_USER: ${MYSQL_USER:-yii2advanced}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-secret}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  runtime_data:
+  uploads_data:
